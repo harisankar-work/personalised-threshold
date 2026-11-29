@@ -15,7 +15,7 @@
         <span class="brand-mark" aria-hidden="true">K</span>
         <span class="brand-name">Kiwadoi</span>
       </div>
-      <nav class="header-nav" aria-label="Main navigation"><a class="header-link" href="/simulation">Consumers & segments</a>
+      <nav class="header-nav" aria-label="Main navigation"><a class="header-link" href="/simulation">Consumer &amp; Levels</a>
         <a class="header-link" href="/">Creative screen</a>
         <a class="header-link current" href="/research" aria-current="page">Research evidence</a>
       </nav>
@@ -24,21 +24,103 @@
     <main class="research-page">
       <section class="research-hero" aria-labelledby="research-title">
         <p class="eyebrow">KIWADOI · RESEARCH EVIDENCE</p>
-        <h1 id="research-title">What the evidence supports.</h1>
-        <p>Independent secondary datasets answer different questions. Explore the held-out results, descriptive associations, and the data gap behind the five-level personalization threshold.</p>
-        <div class="hero-actions"><a class="primary-link" href="/">Screen a creative <span aria-hidden="true">→</span></a><a class="secondary-link" href="#engagement">Explore findings ↓</a></div>
+        <h1 id="research-title">Ad responses across five personalization levels</h1>
+        <p>The supplementary study compares five personalization approaches within the same respondent panel. Its population estimates and exploratory relevance model power Consumer &amp; Levels.</p>
+        <div class="hero-actions"><a class="primary-link" href="/simulation">Compare personalization levels <span aria-hidden="true">→</span></a><a class="secondary-link" href="https://github.com/harisankar-work/personalised-threshold/blob/b7a61be0372af9db191d1b5ca01985f8619732f7/49C_FINAL_REPRODUCIBILITY.md">Research package</a></div>
       </section>
 
-      <div id="dashboard-loading" class="dashboard-message" role="status">Loading verified research results…</div>
+      <div id="dashboard-loading" class="dashboard-message" role="status">Loading research results…</div>
       <div id="dashboard-error" class="dashboard-message dashboard-error" role="alert" hidden></div>
       <div id="dashboard-content" hidden>
-        <aside class="research-notice"><strong>Research and product use different evidence.</strong><span>The marketer screen uses visible text cues. It does not run the survey or Criteo models on an uploaded ad.</span></aside>
-        <nav class="section-nav" aria-label="Research sections"><a href="#engagement">Engagement</a><a href="#intrusiveness">Intrusiveness</a><a href="#privacy">Privacy & trust</a><a href="#threshold">Threshold</a></nav>
+        <nav class="section-nav" aria-label="Research sections"><a href="#threshold">Study results</a><a href="#model-validation">Model evaluation</a><a href="#supporting-research">Supporting research</a><a href="#methodology-limits">Methodology</a></nav>
+
+        <section id="threshold" class="research-section empirical-research" aria-labelledby="threshold-title">
+          <div class="section-heading"><div><p class="eyebrow">SUPPLEMENTARY REPEATED-EXPOSURE STUDY</p><h2 id="threshold-title">Empirical Personalization Comparison</h2></div></div>
+          <dl class="study-counts">
+            <div><dt>Retained respondents</dt><dd id="study-people">—</dd></div>
+            <div><dt>Ad evaluations</dt><dd id="study-exposures">—</dd></div>
+            <div><dt>Controlled ad variants</dt><dd id="study-variants">—</dd></div>
+            <div><dt>Creative families</dt><dd id="study-families">—</dd></div>
+          </dl>
+          <p class="section-intro">Each retained respondent rated one ad at each level in a single session. Survey provenance is user-reported and has not been independently verified.</p>
+
+          <div class="research-card study-card">
+            <h3>Population ratings by level</h3>
+            <p class="card-context" id="study-scale">Ratings use a 1–7 scale. Below each estimate is its 95% interval. High intrusion and discomfort count ratings of 6 or 7. An observed share of 0% can still have a positive upper bound.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Population estimates by personalization level">
+              <table aria-describedby="study-scale">
+                <thead><tr><th scope="col">Level and data used</th><th scope="col">Intrusion</th><th scope="col">Discomfort</th><th scope="col">Relevance</th><th scope="col">High intrusion</th><th scope="col">High discomfort</th></tr></thead>
+                <tbody id="study-levels"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="research-grid study-grid">
+            <article class="research-card">
+              <h3>Relevance and intrusion trade-off</h3>
+              <p class="card-context" id="study-tradeoff">—</p>
+              <p class="card-context" id="study-combined">—</p>
+              <p class="card-context" id="study-frontier">—</p>
+              <p class="card-limit" id="study-frontier-stability">—</p>
+            </article>
+            <article class="research-card">
+              <h3>Observed response patterns</h3>
+              <p class="card-context">A crossing occurs when ratings reach 6 or 7 in the L0–L4 comparison. A non-monotonic profile drops below that cutoff again at a later level.</p>
+              <table>
+                <thead><tr><th scope="col">Pattern</th><th scope="col">Intrusion</th><th scope="col">Discomfort</th></tr></thead>
+                <tbody id="study-patterns"></tbody>
+              </table>
+              <p class="card-limit">These are one-session profiles across five ads. Stable individual thresholds remain unvalidated.</p>
+            </article>
+          </div>
+
+          <div class="research-grid study-grid study-workflows">
+            <article class="research-card">
+              <h3>Consumer &amp; Levels</h3>
+              <p class="card-context">Population estimates and exploratory campaign recommendations are available. The comparison checks population bounds against declared limits, data permissions and budget before suggesting a condition or abstaining. Fitted Ridge relevance is shown separately when suitable inputs are available.</p>
+              <a class="secondary-link" href="/simulation">Open Consumer &amp; Levels →</a>
+            </article>
+            <article class="research-card">
+              <h3>Uploaded-ad cue scanner</h3>
+              <p class="card-context">The scanner applies a rules-based rubric to ad copy, OCR text and any supplied targeting details. It flags visible privacy and pressure cues. The score counts cue points.</p>
+              <a class="secondary-link" href="/">Open the creative screen →</a>
+            </article>
+          </div>
+        </section>
+
+        <section id="model-validation" class="research-section empirical-research" aria-labelledby="model-title">
+          <div class="section-heading"><div><p class="eyebrow">HELD-OUT EVALUATION</p><h2 id="model-title">Grouped model performance</h2></div></div>
+          <div class="research-grid">
+            <article class="research-card study-card">
+              <h3>Rating prediction</h3>
+              <p class="feature-metric study-feature"><strong id="study-relevance-mae">—</strong><span>Relevance MAE · condition baseline → additive Ridge</span></p>
+              <p class="card-context" id="study-relevance-gain">—</p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Rating model performance">
+                <table><thead><tr><th scope="col">Outcome</th><th scope="col">Baseline MAE</th><th scope="col">Ridge MAE</th><th scope="col">95% interval for MAE gain</th></tr></thead><tbody id="study-ratings"></tbody></table>
+              </div>
+              <p class="card-limit">Joint internal evaluation excludes matching respondents and creative families from each training fold. Prospective external validation remains open.</p>
+            </article>
+            <article class="research-card study-card">
+              <h3>High-risk prediction</h3>
+              <p class="card-context">Logistic models evaluated at the fixed 25% probability cutoff. Recall intervals use respondent resampling.</p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="High-risk model performance">
+                <table><thead><tr><th scope="col">Outcome</th><th scope="col">Brier score, baseline → model</th><th scope="col">Recall</th><th scope="col">Missed high ratings</th></tr></thead><tbody id="study-risks"></tbody></table>
+              </div>
+              <p class="card-context" id="study-profile-performance">—</p>
+              <p class="card-limit">High-risk classifiers are research-only. Campaign options use population evidence and declared constraints.</p>
+            </article>
+          </div>
+          <p class="card-source"><a href="https://github.com/harisankar-work/personalised-threshold/blob/b7a61be0372af9db191d1b5ca01985f8619732f7/49C_FINAL_STATISTICAL_ANALYSIS.md">Statistical analysis</a> · <a href="https://github.com/harisankar-work/personalised-threshold/tree/b7a61be0372af9db191d1b5ca01985f8619732f7/research/figures">Research figures</a> · <a href="https://github.com/harisankar-work/personalised-threshold/blob/b7a61be0372af9db191d1b5ca01985f8619732f7/49C_FINAL_RESEARCH_EVIDENCE.json">Aggregate results</a></p>
+        </section>
+
+        <section id="supporting-research" class="research-section" aria-labelledby="supporting-title">
+          <div class="section-heading"><div><h2 id="supporting-title">Supporting research</h2></div></div>
+          <p class="section-intro">Earlier studies add context on recorded engagement, general-ad intrusion, privacy and trust. Each benchmark retains its original outcome and sample.</p>
+        </section>
 
         <section id="engagement" class="research-section" aria-labelledby="engagement-title">
-          <div class="section-heading"><div><p class="eyebrow">01 · PREDICTIVE BENCHMARKS</p><h2 id="engagement-title">Engagement research</h2></div><span class="evidence-tag">Separate datasets</span></div>
+          <div class="section-heading"><div><p class="eyebrow">ENGAGEMENT BENCHMARKS</p><h2 id="engagement-title">Engagement research</h2></div><span class="evidence-tag">Separate datasets</span></div>
           <p class="section-intro">Two secondary datasets model recorded actions and visits.</p>
-          <p class="research-takeaway"><strong>What this means:</strong> The click/action and visit benchmarks do not contain direct intrusion labels, so they cannot validate how intrusive a personalized ad feels.</p>
           <div class="research-grid">
             <article class="research-card">
               <div class="card-heading"><span class="card-icon">U</span><div><h3>Original campaign events</h3><p>Click versus other recorded actions</p></div></div>
@@ -59,9 +141,8 @@
         </section>
 
         <section id="intrusiveness" class="research-section" aria-labelledby="intrusion-title">
-          <div class="section-heading"><div><p class="eyebrow">02 · SURVEY RESEARCH</p><h2 id="intrusion-title">General-ad intrusiveness</h2></div><span class="evidence-tag experimental">Experimental</span></div>
+          <div class="section-heading"><div><p class="eyebrow">GENERAL-AD STUDIES</p><h2 id="intrusion-title">General-ad intrusiveness</h2></div><span class="evidence-tag experimental">Experimental</span></div>
           <p class="section-intro">Two surveys report respondent ratings of general-ad intrusiveness.</p>
-          <p class="research-takeaway"><strong>What this means:</strong> These surveys measure reactions to ads in general, not the creative uploaded here; they support research context, not a prediction for an individual.</p>
           <div class="research-grid">
             <article class="research-card">
               <div class="card-heading"><span class="card-icon">R</span><div><h3>Romano–Han survey</h3><p>Six direct intrusion items · 1–7 scale</p></div></div>
@@ -80,35 +161,26 @@
               <p class="card-limit">This separate benchmark does not validate Romano–Han coefficients; low-response errors remain large.</p>
             </article>
           </div>
-          <div class="research-callout"><strong>Uncertainty matters</strong><span>V3's 90% two-sided interval covered <b id="interval-overall">—</b> held-out responses overall, but only <b id="interval-low">—</b> below-neutral responses. Its upper bound fell below 5 for <b id="interval-high">—</b> genuinely high-intrusion responses. This reused holdout is not a deployment guarantee.</span></div>
+          <p class="card-limit"><strong>V3 interval check.</strong> V3's 90% two-sided interval covered <b id="interval-overall">—</b> held-out responses overall, but only <b id="interval-low">—</b> below-neutral responses. Its upper bound fell below 5 for <b id="interval-high">—</b> genuinely high-intrusion responses. The holdout was reused across phases.</p>
         </section>
 
         <section id="privacy" class="research-section" aria-labelledby="privacy-title">
-          <div class="section-heading"><div><p class="eyebrow">03 · DESCRIPTIVE STUDIES</p><h2 id="privacy-title">Privacy, trust and perceived personalization</h2></div><span class="evidence-tag descriptive">Associations only</span></div>
+          <div class="section-heading"><div><p class="eyebrow">DESCRIPTIVE STUDIES</p><h2 id="privacy-title">Privacy, trust and perceived personalization</h2></div><span class="evidence-tag descriptive">Associations only</span></div>
           <p class="section-intro">These separate surveys describe privacy, trust and perceived personalization.</p>
-          <p class="research-takeaway"><strong>What this means:</strong> These studies report associations within different survey samples. They do not establish causes or an ad-specific intrusion score.</p>
           <div class="research-grid">
             <article class="research-card"><div class="card-heading"><span class="card-icon">V</span><div><h3>Vietnam online-market survey</h3><p>Privacy practices, trust and purchase intention</p></div></div><p class="card-source">Source: <code>results/vietnam_privacy_trust_v1.json</code> · <a href="https://data.mendeley.com/datasets/2x8xnfbsfd/2" target="_blank" rel="noopener noreferrer">Dataset record ↗</a></p><p class="feature-metric"><strong id="vietnam-rho">—</strong><span>Spearman rho: online trust / stated purchase intention</span></p><p class="card-context"><span id="vietnam-n">—</span> selected respondents; row-bootstrap interval <span id="vietnam-ci">—</span>.</p><p class="card-limit">The selected sample reports no ad exposure or direct intrusion ratings.</p></article>
             <article class="research-card"><div class="card-heading"><span class="card-icon">G</span><div><h3>Gen Z personalized-ad survey</h3><p>Perceived tailoring, privacy and purchase reaction</p></div></div><p class="card-source">Source: <code>results/survey_phase_v1.json</code> · Gen Z audit · <a href="https://data.mendeley.com/datasets/czgx8b793m/1" target="_blank" rel="noopener noreferrer">Dataset record ↗</a></p><p class="feature-metric"><strong id="genz-rho">—</strong><span>Spearman rho: perceived personalization / privacy concern</span></p><p class="card-context"><span id="genz-n">—</span> self-report records. Personalization / purchase-reaction rho: <span id="genz-purchase">—</span>.</p><p class="card-limit">No assigned treatment or direct intrusion rating; some metadata need cautious interpretation.</p></article>
           </div>
         </section>
 
-        <section id="threshold" class="research-section" aria-labelledby="threshold-title">
-          <div class="section-heading"><div><p class="eyebrow">04 · BROADER RESEARCH OBJECTIVE</p><h2 id="threshold-title">Five-level personalization threshold</h2></div><span id="threshold-badge" class="evidence-tag unsupported">Insufficient evidence</span></div>
-          <p class="section-intro">The levels are a conceptual decision framework. The available secondary data do not measure valid engagement and direct intrusion responses at every level on the same exposure.</p>
-          <p class="research-takeaway"><strong>What this means:</strong> Available data do not measure direct intrusion and engagement across all five levels on the same exposure, so a validated threshold is not supported.</p>
-          <ol id="level-list" class="level-list"></ol>
-          <div class="research-callout threshold-callout"><strong>Current decision: <span id="threshold-value">—</span></strong><span id="threshold-reason">—</span><span>Needed for validation: direct intrusion labels, engagement outcomes, per-level exposure variation and held-out validation on compatible records. No level is recommended.</span></div>
-        </section>
       </div>
       <details id="methodology-limits" class="methodology-details">
         <summary>Methodology &amp; Limits</summary>
         <div>
-          <p><strong>What the linter does.</strong> It applies a fixed, rule-based rubric to visible copy, OCR text and user-provided targeting details to flag selected privacy and pressure cues. A score is a cue count, not a probability, measured reaction or validated consumer intrusiveness threshold.</p>
-          <p><strong>What the benchmarks mean.</strong> Survey results summarize separate research cohorts and general-ad responses. They provide context for similar cues; they do not represent this campaign's audience, rate an uploaded creative or predict an individual's reaction. The engagement datasets measure recorded actions or visits, not intrusiveness.</p>
-          <p><strong>What the image check covers.</strong> OCR reads printed text. It does not assess image layout, visual salience or whether an ad obstructs page content.</p>
-          <p><strong>What the planner calculates.</strong> Budget and break-even figures are arithmetic from the values entered. They are scenarios, not predicted uplift, sales or return on investment. Review permissions and eligibility independently before launch.</p>
-          <p><strong>Evidence limits.</strong> The datasets use different samples, measures and scales; the available data do not validate a five-level personalization threshold. Refer to each source and result above before drawing conclusions.</p>
+          <p><strong>Study scope.</strong> Population intervals describe the five studied mock-ad families. The historical replay matched three condition definitions. Survey administration and model-freeze timing remain independently unverified. Joint holdouts are internal to the supplementary study.</p>
+          <p><strong>Individual thresholds.</strong> The threshold status remains <code id="threshold-value">—</code>. Reported crossings are descriptive. Exploratory campaign options remain available through population evidence, permission and budget checks.</p>
+          <p><strong>Creative screening.</strong> OCR reads printed text. The cue scanner assesses wording and declared targeting details. Visual obstruction and measured consumer reactions are outside its scope.</p>
+          <p><strong>Financial outcomes.</strong> The planner calculates budgets and break-even from declared figures. Study shortlisting is a separate outcome. Actual incremental conversions, revenue and ROI were not measured.</p>
         </div>
       </details>
     </main>

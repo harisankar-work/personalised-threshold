@@ -348,3 +348,25 @@ footer { border-top: 1px solid var(--line); padding: 23px 0 34px; color: var(--s
 @media(max-width:600px){#sim-comparison-table,#sim-levels,#sim-levels tr,#sim-levels td{display:block;width:100%}#sim-comparison-table thead{display:none}#sim-levels tr{border-bottom:1px solid #d7e1e2;padding:12px 0}#sim-levels td{padding:5px 0}#sim-levels td:nth-child(2)::before{content:"Discomfort 1–7: ";font-weight:600}#sim-levels td:nth-child(3)::before{content:"Relevance 1–7: ";font-weight:600}}
 
 .segment-overview{margin:0 0 28px}.segment-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.segment-card{display:flex;flex-direction:column;gap:10px;text-align:left;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);cursor:pointer}.segment-card span,.segment-card small{color:var(--muted);font-size:12px}.segment-card:hover,.segment-card[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}#campaign-details{margin:22px 0}#campaign-details>summary{font-weight:600}#segment-summary{margin:12px 0}#traits[hidden]{display:none}#segment-cards button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}@media(max-width:850px){.segment-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.segment-cards{grid-template-columns:1fr}}
+/* Supplementary evidence uses the same scoped cards and typography as the benchmarks. */
+.research-page .empirical-research { padding-top: 38px; }
+.research-page .empirical-research .section-heading { margin-bottom: 14px; }
+.research-page .research-hero .primary-link { color: var(--page); }
+.research-page .study-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; }
+.research-page .study-counts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 5px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.research-page .study-counts dt { font-size: 12px; color: var(--muted); }
+.research-page .study-counts dd { margin: 0; font-size: 27px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.research-page .study-grid { margin-top: 18px; }
+.research-page .empirical-research .research-card h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -.02em; }
+.research-page .study-card .table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.research-page .study-card table { min-width: 350px; }
+.research-page #threshold .study-card table { min-width: 620px; }
+.research-page .empirical-research tbody th { color: var(--ink); font-size: inherit; }
+.research-page .study-cell-note { display: block; color: var(--muted); font-size: 10px; margin-top: 4px; }
+.research-page .study-feature { flex-direction: column; align-items: flex-start; gap: 4px; }
+.research-page .study-workflows .secondary-link { display: inline-block; margin-top: 8px; font-size: 13px; }
+@media (max-width: 620px) {
+  .research-page .study-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .research-page .study-counts > div { padding: 14px; }
+  .research-page #threshold .study-card th:first-child { position: sticky; left: 0; background: var(--surface); padding-right: 10px; }
+}

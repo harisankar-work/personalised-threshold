@@ -40,6 +40,25 @@ class ResearchDataTests(unittest.TestCase):
         self.assertEqual(data["privacy_trust"]["vietnam"]["respondents"], 467)
 
 
+    def test_supplementary_projection_serves_verified_aggregates(self):
+        study = dashboard_data()["supplementary"]
+        self.assertEqual(study["sample"], {
+            "retained": 148, "retained_exposures": 740, "variants": 25, "families": 5,
+        })
+        self.assertIn("not independently verified", study["provenance"])
+        self.assertEqual([r["level"] for r in study["levels"]], ["L0", "L1", "L2", "L3", "L4"])
+        self.assertEqual([r["high_intrusion"]["count"] for r in study["levels"]], [0, 0, 20, 32, 75])
+        self.assertEqual(study["levels"][0]["high_intrusion"]["share"], 0)
+        self.assertGreater(study["levels"][0]["high_intrusion"]["interval"][1], 0)
+        self.assertEqual(study["crossing_patterns"]["high_intrusion"],
+                         {"single": 68, "none": 64, "non_monotonic": 16})
+        self.assertEqual([r["level"] for r in study["pareto"] if r["on_frontier"]], ["L0", "L1", "L2"])
+        relevance = study["rating_validation"]["relevance_score"]
+        self.assertAlmostEqual(relevance["baseline_mae"], 0.985, places=3)
+        self.assertAlmostEqual(relevance["ridge_mae"], 0.729, places=3)
+        self.assertEqual(study["risk_validation"]["high_discomfort"]["false_negatives"], 32)
+        self.assertNotIn("relevance_model", study)
+
 class HttpSmokeTests(unittest.TestCase):
     def request(self, method, path, body=None, headers=None):
         handler = Handler.__new__(Handler)
