@@ -20,12 +20,14 @@ from pathlib import Path
 from intrusive_ad_model import predict
 from phase8_compatibility import assess as assess_compatibility
 from research_dashboard import dashboard_data
+import repeated_evidence
 from synthetic_simulation import evaluate as simulate, MODEL as SIMULATION_MODEL
 from stp_advisory import evaluate as evaluate_strategy, survey_personas
 
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {
+    "/repeated-evidence.js": (ROOT / "web" / "repeated-evidence.js", "text/javascript; charset=utf-8"),
     "/simulation": (ROOT / "web" / "simulation.html", "text/html; charset=utf-8"),
     "/simulation.js": (ROOT / "web" / "simulation.js", "text/javascript; charset=utf-8"),
     "/": (ROOT / "web" / "index.html", "text/html; charset=utf-8"),
@@ -114,6 +116,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         route = self.path.split("?", 1)[0]
+        if route == "/api/repeated-evidence":
+            enabled = repeated_evidence.ARTIFACT.is_file()
+            self.send_json(HTTPStatus.OK if enabled else HTTPStatus.SERVICE_UNAVAILABLE, {"enabled": enabled})
+            return
         if route == "/api/config":
             self.send_json(HTTPStatus.OK, {"hosted_ocr": bool(os.environ.get("VERCEL"))})
             return
@@ -133,7 +139,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_bytes(HTTPStatus.OK, path.read_bytes(), mime)
 
     def do_POST(self) -> None:
-        if self.path not in ("/api/analyze", "/api/simulation"):
+        study_comparison = self.path == "/api/repeated-evidence"
+        if self.path not in ("/api/analyze", "/api/simulation") and not study_comparison:
             self.send_json(HTTPStatus.NOT_FOUND, {"error": "Endpoint not found"})
             return
         try:
@@ -149,6 +156,14 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "The request is too large. Choose an image under 10 MB."})
                 return
             payload = json.loads(self.rfile.read(length))
+            if study_comparison:
+                try:
+                    result = repeated_evidence.evaluate(payload)
+                except OSError:
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "The study comparison is unavailable."})
+                    return
+                self.send_json(HTTPStatus.OK, result)
+                return
             if self.path == "/api/simulation":
                 self.send_json(HTTPStatus.OK, simulate(payload))
                 return

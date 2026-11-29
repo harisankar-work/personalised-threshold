@@ -21,6 +21,17 @@ class VercelRoutes(unittest.TestCase):
   r=self.request('POST','analyze',{'text':'We know where you live.'});self.assertEqual(r['status'],200);self.assertGreater(r['data']['privacy_score'],0)
  def test_simulation(self):self.assertIn('segments',self.request('GET','simulation')['data'])
 
+ def test_repeated_evidence_serves_approved_summary_through_vercel_adapter(self):
+  with patch.dict(os.environ, {'VERCEL': '1'}):
+   self.assertEqual(self.request('GET','repeated-evidence')['status'],200)
+   response=self.request('POST','repeated-evidence',{})
+  self.assertEqual(response['status'],200)
+  data=response['data']
+  self.assertEqual(data['status'],'user_reported_provenance')
+  self.assertEqual(data['real_threshold_status'],'insufficient_evidence')
+  self.assertIsNone(data['exploratory_option'])
+  self.assertEqual([r['high_intrusion']['count'] for r in data['levels']],[0,0,20,32,75])
+
  def test_hosted_ocr_preserves_image_review_for_generic_and_empty_transcripts(self):
   campaign = {"targeting_method": "generic", "data_source": "none", "audience_eligibility": "yes"}
   for text in ("Discover our new collection.", ""):

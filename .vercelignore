@@ -30,3 +30,7 @@
 !requirements.txt
 !vercel.json
 !.python-version
+
+!repeated_evidence.py
+.local/
+!results/repeated_evidence_v1.json

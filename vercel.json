@@ -16,7 +16,7 @@
   },
   "rewrites": [
     {
-      "source": "/api/:route(analyze|research|simulation|config)",
+      "source": "/api/:route(analyze|research|simulation|config|repeated-evidence)",
       "destination": "/api?route=:route"
     },
     {

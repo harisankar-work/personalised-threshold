@@ -94,3 +94,8 @@ Thumbs.db
 !/test_vercel_routes.py
 
 !/.python-version
+
+!repeated_evidence.py
+!test_repeated_evidence.py
+/.local/
+!/results/repeated_evidence_v1.json
