@@ -63,3 +63,18 @@ Historical tables below are source-specific. Their saved aggregates are publicly
 | Synthetic demonstration | Freely available fitted demo and source under `synthetic_demo/`. | Software and simulation; generated responses are separate from survey evidence. |
 
 Earlier case-level research data and development records are not part of this package. See [Phase 5](PHASE5_MODEL_VALIDATION_REPORT.md) for its named replay entry points and documented limitations.
+
+## Clean-checkout verification
+
+The scientific package was checked from a fresh checkout at `c58c85095609cd9ca8ebc308e3f5e23acc4509ef`. A later documentation-only commit records this verification. Its code, data-derived outputs and figures are identical to that checkout.
+
+| Check | Actual result |
+| --- | --- |
+| Runtime comparison | Zero changes to the Vercel build config, application, web assets, runtime dependencies, application models or served results relative to `8a2b8e6`. |
+| Fresh app environment | Python 3.14.6, pip-installed app requirements with NumPy 2.3.5, pandas 3.0.1 and Pillow 12.3.0. Node 24.22.1 and npm 11.19.1. `npm ci` installed the locked Node dependencies. |
+| Regression and local Chrome | `python -m pytest -q` gave 90 passing tests and 79 passing subtests. Local Chrome verified the default comparison, model inference and fallback, permission and budget decisions, fictional simulation, mobile layout, planner, OCR correction and restricted-path denial. |
+| Clean research dependency installation | All pinned dependencies installed. Windows Application Control blocked one pandas DLL when importing it from the new environment. |
+| Clean checkout research rerun | The same commands succeeded using the existing Anaconda Python 3.14.6 installation with the pinned research versions in a fresh checkout. The aggregate reference matched within the documented tolerance and all 12 figure files regenerated. |
+| Source preservation and publication | The analysis rechecked source inputs by hash before and after reading. The staged path set includes only documentation, permitted aggregate results, scripts, dependency pins and aggregate figures. |
+
+This was a reproduction by the project assistant on the existing Windows host. The original historical experiments were not all rerun as part of this verification.
