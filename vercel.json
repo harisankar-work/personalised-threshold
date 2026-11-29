@@ -6,7 +6,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "includeFiles": "{*.py,VERSION,results/*.json,synthetic_demo/model.json}",
+      "includeFiles": "{*.py,VERSION,49C_FINAL_RESEARCH_EVIDENCE.json,results/*.json,synthetic_demo/model.json}",
       "excludeFiles": "{node_modules/**,models/**}"
     },
     "api/ocr.js": {

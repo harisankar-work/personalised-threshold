@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from repeated_evidence import CONDITIONS
 from threshold_engine import LEVELS, REQUIRED_EVIDENCE, current_dataset_status
 
 
@@ -23,6 +24,68 @@ def result(name: str) -> dict:
     return data
 
 
+def supplementary_data() -> dict:
+    """Project only the public aggregates that the comparison presents."""
+    evidence = json.loads((ROOT / "49C_FINAL_RESEARCH_EVIDENCE.json").read_text(encoding="utf-8"))
+    population = result("repeated_evidence_v1.json")
+    analysis = evidence["statistical_analysis"]
+    audit = analysis["audit"]
+    evaluation = evidence["fixed_evaluation"]
+    joint = evaluation["designs"]["joint_disjoint"]["targets"]
+    people = evaluation["designs"]["person_disjoint"]["targets"]
+    levels = []
+    for i, ((name, _), values) in enumerate(zip(CONDITIONS, population["levels"], strict=True)):
+        levels.append({
+            "level": f"L{i}", "name": name, "n": values["n"],
+            **{outcome: {key: values[outcome][key] for key in ("mean", "interval")}
+               for outcome in ("intrusion", "discomfort", "relevance")},
+            **{outcome: {key: values[outcome][key] for key in ("count", "share", "interval")}
+               for outcome in ("high_intrusion", "high_discomfort")},
+        })
+    ratings = {}
+    for outcome in ("intrusiveness_score", "discomfort_score", "relevance_score"):
+        baseline, ridge = joint[outcome]["condition"], joint[outcome]["additive"]
+        ratings[outcome] = {
+            "baseline_mae": baseline["mae"], "ridge_mae": ridge["mae"],
+            "baseline_rmse": baseline["rmse"], "ridge_rmse": ridge["rmse"],
+            "mae_gain_interval": ridge["person_bootstrap_gain_95"],
+        }
+    risks = {}
+    patterns = {}
+    for outcome, rating in (("high_intrusion", "intrusiveness_score"),
+                            ("high_discomfort", "discomfort_score")):
+        baseline, model = joint[outcome]["condition"], joint[outcome]["additive"]
+        counts = model["confusion"]
+        risks[outcome] = {
+            "baseline_brier": baseline["brier"], "logistic_brier": model["brier"],
+            "recall": model["recall"], "recall_interval": model["person_bootstrap_recall_95"],
+            "false_negatives": counts["fn"], "positive_n": counts["fn"] + counts["tp"],
+            "baseline_exact_profile": people[outcome]["condition"]["profile"]["exact_high_set_accuracy"],
+            "logistic_exact_profile": people[outcome]["additive"]["profile"]["exact_high_set_accuracy"],
+        }
+        patterns[outcome] = analysis["profiles"][rating]["6"]["patterns"]
+    contrasts = analysis["adjusted_contrasts"]
+    deltas = {}
+    for outcome in ("intrusiveness_score", "relevance_score"):
+        deltas[outcome] = {}
+        for level, condition in (("L2", "C"), ("L4", "E")):
+            estimate = contrasts[outcome]["comparisons"][condition]
+            deltas[outcome][level] = {key: estimate[key] for key in ("difference_vs_A", "ci95")}
+    pareto = analysis["pareto"]
+    frontier = [
+        {"level": f"L{i}", "on_frontier": label in pareto["frontier"],
+         "bootstrap_share": pareto["frontier_bootstrap_fraction"][label]}
+        for i, label in enumerate("ABCDE")
+    ]
+    return {
+        "sample": {key: audit[key] for key in ("retained", "retained_exposures", "variants", "families")},
+        "provenance": evidence["survey_provenance"], "levels": levels,
+        "rating_validation": ratings, "risk_validation": risks,
+        "crossing_patterns": patterns, "adjusted_differences": deltas, "pareto": frontier,
+    }
+
+
+
 def dashboard_data() -> dict:
     event = result("baseline.json")
     criteo = result("criteo_visit_uplift_v3.json")
@@ -34,7 +97,8 @@ def dashboard_data() -> dict:
     vietnam = result("vietnam_privacy_trust_v1.json")
     status = current_dataset_status()
     return {
-        "scope": "Saved aggregate research results only; none of these models scores an uploaded ad.",
+        "scope": "Aggregate studies and held-out benchmarks. The separate creative screen scores observable ad cues.",
+        "supplementary": supplementary_data(),
         "engagement": {
             "upad": {
                 "source": "results/baseline.json", "target": event["label"],
