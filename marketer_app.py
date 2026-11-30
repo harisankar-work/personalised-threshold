@@ -21,15 +21,14 @@ from intrusive_ad_model import predict
 from phase8_compatibility import assess as assess_compatibility
 from research_dashboard import dashboard_data
 import repeated_evidence
-from synthetic_simulation import evaluate as simulate, MODEL as SIMULATION_MODEL
 from stp_advisory import evaluate as evaluate_strategy, survey_personas
 
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {
+    "/favicon.png": (ROOT / "web" / "favicon.png", "image/png"),
     "/repeated-evidence.js": (ROOT / "web" / "repeated-evidence.js", "text/javascript; charset=utf-8"),
     "/simulation": (ROOT / "web" / "simulation.html", "text/html; charset=utf-8"),
-    "/simulation.js": (ROOT / "web" / "simulation.js", "text/javascript; charset=utf-8"),
     "/": (ROOT / "web" / "index.html", "text/html; charset=utf-8"),
     "/app.css": (ROOT / "web" / "app.css", "text/css; charset=utf-8"),
     "/app.js": (ROOT / "web" / "app.js", "text/javascript; charset=utf-8"),
@@ -123,9 +122,6 @@ class Handler(BaseHTTPRequestHandler):
         if route == "/api/config":
             self.send_json(HTTPStatus.OK, {"hosted_ocr": bool(os.environ.get("VERCEL"))})
             return
-        if route == "/api/simulation":
-            self.send_json(HTTPStatus.OK, {"segments": SIMULATION_MODEL["segments"], "metrics": SIMULATION_MODEL["metrics"], "real_profiles": json.loads((ROOT / "results/phase7_segmentation_v1.json").read_text(encoding="utf-8"))})
-            return
         if route == "/api/research":
             try:
                 self.send_json(HTTPStatus.OK, dashboard_data())
@@ -140,7 +136,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         study_comparison = self.path == "/api/repeated-evidence"
-        if self.path not in ("/api/analyze", "/api/simulation") and not study_comparison:
+        if self.path != "/api/analyze" and not study_comparison:
             self.send_json(HTTPStatus.NOT_FOUND, {"error": "Endpoint not found"})
             return
         try:
@@ -163,9 +159,6 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "The study comparison is unavailable."})
                     return
                 self.send_json(HTTPStatus.OK, result)
-                return
-            if self.path == "/api/simulation":
-                self.send_json(HTTPStatus.OK, simulate(payload))
                 return
             hosted_ocr = None
             corrected = None

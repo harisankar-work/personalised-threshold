@@ -84,10 +84,24 @@ class HttpSmokeTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertNotIn(b"$1", page)
         self.assertIn(b'aria-current="page"', page)
-        self.assertIn(b'id="show-repeated" class="mode-tab active"', page)
-        self.assertIn(b'id="synthetic-comparison" hidden', page)
         self.assertIn(b'id="repeated-rows"', page)
+        self.assertNotIn(b'id="comparison-mode-controls"', page)
+        self.assertNotIn(b'id="profile-preset"', page)
 
+
+    def test_public_pages_exclude_retired_demonstration(self):
+        for path in ("/", "/simulation", "/research"):
+            with self.subTest(path=path):
+                status, page = self.request("GET", path)
+                self.assertEqual(status, 200)
+                self.assertNotRegex(page.lower(), rb"synthetic|fictional|simulated|generated consumer|insufficient_evidence|\$1")
+        script_status, script = self.request("GET", "/repeated-evidence.js")
+        self.assertEqual(script_status, 200)
+        self.assertNotIn(b"/api/simulation", script)
+        self.assertEqual(self.request("GET", "/favicon.png")[0], 200)
+        for method, path in (("GET", "/simulation.js"), ("GET", "/api/simulation"), ("POST", "/api/simulation")):
+            with self.subTest(method=method, path=path):
+                self.assertEqual(self.request(method, path)[0], 404)
     def test_text_response_schema_and_bad_requests(self):
         headers = {"Content-Type": "application/json"}
         status, body = self.request("POST", "/api/analyze", json.dumps({"text": "Discover our new collection."}), headers)

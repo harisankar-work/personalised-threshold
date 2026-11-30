@@ -98,15 +98,25 @@
     return details;
   }
 
-  function levelCard(level, shared, selected) {
+  function checkLabel(reason) {
+    if (reason.startsWith('Confirm data availability')) return 'Permission required';
+    if (reason.startsWith('Cost exceeds')) return 'Budget exceeded';
+    if (reason.startsWith('Population evidence exceeds')) return 'Risk limit exceeded';
+    if (reason.startsWith('Population relevance')) return 'Relevance below minimum';
+    if (reason.startsWith('Confirm a comparable')) return 'Additional evidence required';
+    if (reason.startsWith('Set ') || reason.startsWith('Enter ')) return 'Awaiting campaign inputs';
+    return '';
+  }
+
+  function levelCard(level, shared, selected, submitted) {
     const row = element('li', 'simulation-level');
     const header = element('div', 'simulation-level-heading');
     const identity = element('div');
     identity.append(element('h3', '', level.level + ' · ' + level.name),
       element('p', 'field-hint', level.sources.join(', ') || 'No personal data required'));
     header.append(identity);
-    if (selected || level.eligible) {
-      header.append(element('span', 'simulation-match', selected ? 'Suggested option' : 'Meets your limits'));
+    if (submitted && (selected || level.eligible)) {
+      header.append(element('span', 'simulation-match', selected ? 'Recommended option' : 'Eligible option'));
     }
     const scores = element('div', 'simulation-scores');
     scores.append(
@@ -117,9 +127,13 @@
     );
     row.append(header, scores);
 
-    const reasons = level.reasons.filter(reason => !shared.includes(reason));
+    const reasons = submitted ? level.reasons.filter(reason => !shared.includes(reason)) : [];
     if (reasons.length) {
-      row.append(element('p', 'simulation-level-reason', reasons[0]));
+      const line = element('p', 'simulation-level-reason');
+      const label = checkLabel(reasons[0]);
+      if (label) line.append(element('strong', '', label), document.createTextNode(' · '));
+      line.append(document.createTextNode(reasons[0]));
+      row.append(line);
       if (reasons.length > 1) {
         const extra = element('details', 'simulation-extra-checks');
         extra.append(element('summary', '', 'Additional checks (' + (reasons.length - 1) + ')'),
@@ -134,35 +148,34 @@
     return row;
   }
 
-  function render(result) {
+  function render(result, submitted) {
     const shared = result.levels[0].reasons.filter(reason =>
       result.levels.every(level => level.reasons.includes(reason)),
     );
-    const hasMissingSetup = shared.some(reason =>
-      reason.startsWith('Set ') || reason.startsWith('Enter ') || reason.startsWith('Confirm '),
-    );
-    if (result.exploratory_option) {
+    const awaiting = shared.some(reason => checkLabel(reason) === 'Awaiting campaign inputs');
+    const missingScope = shared.some(reason => checkLabel(reason) === 'Additional evidence required');
+    if (!submitted) {
+      updateStatus('Enter your campaign requirements to compare eligible personalization options.');
+    } else if (result.exploratory_option) {
       updateStatus('Exploratory campaign option: ' + result.exploratory_option,
         'This is the least complex level that meets your declared constraints.');
-    } else if (hasMissingSetup) {
-      const setup = [
-        [shared.some(reason => reason.startsWith('Confirm ')), 'confirm the study scope'],
-        [shared.some(reason => reason.startsWith('Set ')), 'set campaign limits'],
-        [shared.some(reason => reason.startsWith('Enter ')), 'enter costs and budget'],
-      ].filter(([needed]) => needed).map(([, action]) => action);
-      const summary = setup.join(', ');
-      updateStatus('Complete the campaign setup', summary[0].toUpperCase() + summary.slice(1) + '.', shared);
+    } else if (awaiting || missingScope) {
+      const actions = [];
+      if (missingScope) actions.push('Confirm a comparable study scenario.');
+      if (awaiting) actions.push('Fill in the missing limits, costs or budget.');
+      updateStatus(awaiting ? 'Awaiting campaign inputs' : 'Additional evidence required',
+        actions.join(' '), shared);
     } else {
       updateStatus('No level meets your campaign limits', shared[0] || 'See the specific checks on each level.',
         shared.slice(1));
     }
     el('repeated-rows').replaceChildren(...result.levels.map(level =>
-      levelCard(level, shared, level.level === result.exploratory_option),
+      levelCard(level, shared, level.level === result.exploratory_option, submitted),
     ));
   }
 
   let generation = 0;
-  async function compare(payload) {
+  async function compare(payload, submitted = true) {
     const version = ++generation;
     updateStatus('Comparing study conditions…');
     try {
@@ -171,7 +184,7 @@
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Study comparison unavailable.');
-      if (version === generation) render(result);
+      if (version === generation) render(result, submitted);
     } catch (error) {
       if (version === generation) {
         el('repeated-rows').replaceChildren();
@@ -196,22 +209,17 @@
       field('repeated-permissions', 'repeated-permission-' + key, text + ' data available and permitted', input);
     }
     const budget = numberField('repeated-costs', 'headroom', 'Available incremental budget', 0, 1e12, 'any');
-    if (el('headroom').value !== '') budget.value = el('headroom').value;
+    try {
+      const campaign = JSON.parse(sessionStorage.getItem('49c-campaign') || 'null');
+      if (campaign && [campaign.total_budget, campaign.committed_spend].every(value =>
+        value !== undefined && value !== null && String(value).trim() !== '' && Number.isFinite(Number(value)),
+      )) {
+        budget.value = Math.max(0, campaign.total_budget - campaign.committed_spend);
+      }
+    } catch {}
     for (let i = 0; i < 5; i++) {
       numberField('repeated-costs', 'cost' + i, 'L' + i + ' incremental cost', 0, 1e12, 'any');
     }
-    function show(synthetic) {
-      el('repeated-comparison').hidden = synthetic;
-      el('synthetic-comparison').hidden = !synthetic;
-      el('show-repeated').classList.toggle('active', !synthetic);
-      el('show-synthetic').classList.toggle('active', synthetic);
-      el('show-repeated').setAttribute('aria-pressed', String(!synthetic));
-      el('show-synthetic').setAttribute('aria-pressed', String(synthetic));
-    }
-    el('show-repeated').onclick = () => show(false);
-    el('show-synthetic').onclick = () => show(true);
-    el('comparison-mode-controls').hidden = false;
-    show(false);
     const form = el('repeated-form');
     form.addEventListener('input', () => {
       generation++;
@@ -233,7 +241,7 @@
           [key, el('repeated-permission-' + key).value])),
       });
     });
-    compare({});
+    compare({}, false);
   }
 
   enable();

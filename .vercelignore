@@ -15,14 +15,11 @@
 !results/ad_blockers_intrusion_v1.json
 !results/vietnam_privacy_trust_v1.json
 !results/phase7_segmentation_v1.json
-!synthetic_demo
-!synthetic_demo/model.json
 !marketer_app.py
 !intrusive_ad_model.py
 !stp_advisory.py
 !threshold_engine.py
 !research_dashboard.py
-!synthetic_simulation.py
 !phase8_compatibility.py
 !VERSION
 !package.json

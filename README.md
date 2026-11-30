@@ -32,7 +32,7 @@ Open [localhost](http://127.0.0.1:8765/). To run the frozen app snapshot specifi
 2. In **Consumers & segments**, the study comparison opens by default. L0 is generic, L1 uses approximate city, L2 recent browsing, L3 purchase history, and L4 combines city, browsing and purchase data.
 3. Observed intrusion and discomfort summaries come from 148 retained respondents rating five ads each. High shares count ratings of 6 or 7. The optional questionnaire drives exploratory Ridge relevance estimates, with observed population relevance as fallback.
 4. The comparison selects the least-complex condition meeting the declared population bounds, permissions and cost limits or abstains with an explanation. The campaign planner has a separate A–E strategy workflow. Costs and break-even use declared figures, and the app does not estimate actual ROI.
-5. Choose **Synthetic demo** for fictional segments and simulated outcomes. **Research evidence** presents earlier source-specific findings. The scientific status of an individual threshold is `insufficient_evidence`.
+5. Open **Research evidence** for study findings and supporting benchmarks. Stable individual thresholds remain unvalidated.
 
 Survey provenance is user-reported and has not been independently verified. The data support a bounded comparison of the five study conditions. The individual risk models missed high ratings under grouped internal validation and are not used to clear targeting.
 
