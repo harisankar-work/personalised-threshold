@@ -111,6 +111,12 @@ Thumbs.db
 !/research/repeated/*.py
 !/research/repeated/SCHEMA.md
 !/research/repeated/requirements.txt
+!/research/repeated/demo/
+!/research/repeated/demo/*
+!/research/repeated/DEMO.md
+!/.github/
+!/.github/workflows/
+!/.github/workflows/research-smoke.yml
 !/research/figures/
 /research/figures/*
 !/research/figures/*.png

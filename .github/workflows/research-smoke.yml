@@ -1,0 +1,43 @@
+name: Public research smoke reproduction
+on:
+  push:
+    branches: [codex/reproducibility-demo]
+  pull_request:
+    paths:
+      - 'research/repeated/**'
+      - '.github/workflows/research-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  public-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install public application dependencies
+        run: |
+          python -m pip install -r requirements.txt pytest==9.0.3
+          npm ci
+      - name: Application regression tests
+        run: python -m pytest -q
+      - name: Create isolated research environment
+        run: |
+          python -m venv .venv-research
+          .venv-research/bin/python -m pip install -r research/repeated/requirements.txt
+      - name: Reproduce synthetic schema pipeline
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          MPLBACKEND: Agg
+        run: |
+          .venv-research/bin/python research/repeated/demo_pipeline.py --output smoke-output
+          .venv-research/bin/python -m pip freeze > smoke-output/environment.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-software-smoke
+          path: smoke-output/

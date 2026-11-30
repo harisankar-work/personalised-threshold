@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "purpose": "Schema and numerical software smoke test only; never empirical evidence.",
+  "seed": 49101,
+  "people": 50,
+  "ratings": 250,
+  "sha256": {
+    "advertisements.csv": "6fc11307e4d67ecf4a2d2489a9fffa4b988a6c331b46d33bba25e50ba44949f7",
+    "ad_responses (1).csv": "cb0895137ea7a0f39ab18f679cb3fa280c4cba2221d2eb05a62858957e9ab583",
+    "respondents.csv": "2aad1638b3d80dd204b702800171a47e90cbf83d8ec751514df6f754784a1a9d",
+    "sessions.csv": "34f0a30f28429bb3d07cd9ef29f5830c0144262a5776c0c6af75d615d944dcef"
+  }
+}
