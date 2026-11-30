@@ -54,6 +54,7 @@ a { color: var(--accent); }
 .intro > p:last-child { max-width: 625px; margin: 17px 0 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
 
 .workspace { display: grid; grid-template-columns: minmax(0, 1.11fr) minmax(350px, .89fr); gap: 20px; align-items: stretch; }
+.planner-workspace { align-items: start; }
 .panel { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
 .input-panel { padding: 28px 30px 30px; }
 .result-panel { padding: 28px 30px; }
@@ -271,6 +272,7 @@ textarea::placeholder, input::placeholder { color: #819095; }
 .metric-line { margin: 18px 0 0; color: var(--muted); font-size: 12px; }
 .metric-line strong { color: var(--ink); }
 .metric-line span { display: block; margin-top: 4px; color: var(--subtle); font-size: 11px; }
+#independent-negative-n { display: inline; font: inherit; }
 .card-limit { margin: 18px 0 0; border-top: 1px solid var(--line); padding-top: 13px; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .research-callout { display: flex; flex-direction: column; gap: 7px; margin-top: 18px; padding: 20px 23px; border-radius: 12px; border-left: 4px solid var(--moderate); background: var(--surface); color: var(--muted); font-size: 12px; line-height: 1.6; }
 .research-callout strong { color: var(--ink); font-size: 14px; }
@@ -298,10 +300,10 @@ footer { border-top: 1px solid var(--line); padding: 23px 0 34px; color: var(--s
 }
 @media (max-width: 560px) {
   .page-shell { padding: 0 16px; }
-  .site-header { height: 68px; }
+  .site-header { height: 68px; gap: 12px; }
   .header-link { font-size: 11px; }
   .brand-name { display: none; }
-  .header-nav { gap: 13px; }
+  .header-nav { gap: 12px; }
   .header-link { font-size: 11px; }
   .intro { padding: 38px 0 26px; }
   .intro > p:last-child { font-size: 14px; }
@@ -343,11 +345,11 @@ footer { border-top: 1px solid var(--line); padding: 23px 0 34px; color: var(--s
   .primary-button:hover:not(:disabled) { color: #fff; }
 }
 
-.synthetic-label{display:inline-block;font-size:11px;font-weight:600;padding:3px 7px;border:1px solid #87949b;border-radius:20px;vertical-align:middle;white-space:nowrap} .table-scroll{overflow-x:auto} #sim-levels td{padding:14px 8px;vertical-align:top} #sim-levels meter{width:100%;max-width:120px} #sim-metrics{white-space:pre-wrap} #compare{margin-top:20px} #sim-error{color:#b53b35}
+.table-scroll{overflow-x:auto}
 
 @media(max-width:600px){#sim-comparison-table,#sim-levels,#sim-levels tr,#sim-levels td{display:block;width:100%}#sim-comparison-table thead{display:none}#sim-levels tr{border-bottom:1px solid #d7e1e2;padding:12px 0}#sim-levels td{padding:5px 0}#sim-levels td:nth-child(2)::before{content:"Discomfort 1–7: ";font-weight:600}#sim-levels td:nth-child(3)::before{content:"Relevance 1–7: ";font-weight:600}}
 
-.segment-overview{margin:0 0 28px}.segment-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.segment-card{display:flex;flex-direction:column;gap:10px;text-align:left;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);cursor:pointer}.segment-card span,.segment-card small{color:var(--muted);font-size:12px}.segment-card:hover,.segment-card[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}#campaign-details{margin:22px 0}#campaign-details>summary{font-weight:600}#segment-summary{margin:12px 0}#traits[hidden]{display:none}#segment-cards button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}@media(max-width:850px){.segment-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.segment-cards{grid-template-columns:1fr}}
+#campaign-details{margin:22px 0}#campaign-details>summary{font-weight:600}
 /* Supplementary evidence uses the same scoped cards and typography as the benchmarks. */
 .research-page .empirical-research { padding-top: 38px; }
 .research-page .empirical-research .section-heading { margin-bottom: 14px; }
@@ -372,7 +374,6 @@ footer { border-top: 1px solid var(--line); padding: 23px 0 34px; color: var(--s
 }
 /* Consumers & Segments */
 .simulation-page .simulation-intro { padding-bottom: 22px; }
-.simulation-modes { width: min(100%, 410px); margin-bottom: 22px; }
 .simulation-page .simulation-workspace { grid-template-columns: minmax(275px, .76fr) minmax(0, 1.4fr); align-items: start; }
 .simulation-input { padding: 26px 28px; }
 .simulation-input .panel-heading, .simulation-results .panel-heading { margin-bottom: 16px; }
@@ -416,8 +417,6 @@ footer { border-top: 1px solid var(--line); padding: 23px 0 34px; color: var(--s
   .simulation-page .simulation-workspace { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
-  .simulation-header { gap: 12px; }
-  .simulation-header .header-nav { gap: 12px; }
   .simulation-input { padding: 20px; }
   .simulation-results .panel-heading { flex-wrap: wrap; gap: 5px; }
   .simulation-level { padding: 12px; }

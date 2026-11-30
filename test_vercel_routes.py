@@ -19,7 +19,10 @@ class VercelRoutes(unittest.TestCase):
   with patch.dict(os.environ,{'VERCEL':'1'}):self.assertTrue(self.request('GET','config')['data']['hosted_ocr'])
  def test_analyze(self):
   r=self.request('POST','analyze',{'text':'We know where you live.'});self.assertEqual(r['status'],200);self.assertGreater(r['data']['privacy_score'],0)
- def test_simulation(self):self.assertIn('segments',self.request('GET','simulation')['data'])
+ def test_retired_simulation_route(self):
+  for method in ("GET", "POST"):
+   with self.subTest(method=method):
+    self.assertEqual(self.request(method, "simulation")["status"], 404)
 
  def test_repeated_evidence_serves_approved_summary_through_vercel_adapter(self):
   with patch.dict(os.environ, {'VERCEL': '1'}):

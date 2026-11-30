@@ -139,7 +139,6 @@ function render(data) {
   put('genz-n', genz.respondents);
   put('genz-purchase', fixed(genz.personalization_purchase_rho));
 
-  put('threshold-value', data.threshold.status);
   document.getElementById('dashboard-loading').hidden = true;
   document.getElementById('dashboard-content').hidden = false;
 }

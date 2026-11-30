@@ -3,8 +3,6 @@ import json
 import math
 from pathlib import Path
 
-from synthetic_simulation import number
-
 ARTIFACT = Path(__file__).resolve().parent / "results/repeated_evidence_v1.json"
 FEATURES = ("privacy_concern", "personalization_preference", "data_sharing_willingness",
             "product_interest", "product_involvement")
@@ -26,7 +24,11 @@ SOURCE_NAMES = {"location": "approximate city", "browsing": "browsing history", 
 
 
 def optional_number(value, name, lo=0, hi=1e12):
-    return None if value is None else number(value, name, lo, hi)
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not lo <= value <= hi:
+        raise ValueError(f"{name} must be between {lo} and {hi}")
+    return float(value)
 
 
 def relevance_inputs(profile, model):

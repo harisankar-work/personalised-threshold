@@ -419,7 +419,6 @@ function renderResult(data) {
   $('ocr-details').hidden = lastOcr === null;
   $('ocr-text').textContent = data.ocr_text || 'No readable text was found.';
   $('result-note').textContent = data.reason || 'Exploratory rubric score only. Not a measured consumer reaction.';
-  $('threshold-status').textContent = data.threshold_decision?.reason || 'Insufficient evidence for a consumer-level recommendation from the current data.';
   const contextEntered = Object.entries(campaignInput()).some(([key,value]) => !['currency','scenario_option'].includes(key) && value && value !== 'unknown');
   renderCompatibility(contextEntered ? data.compatibility : null);
   renderStrategy(contextEntered ? data.strategy : null);

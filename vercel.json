@@ -6,8 +6,8 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "includeFiles": "{*.py,VERSION,49C_FINAL_RESEARCH_EVIDENCE.json,results/*.json,synthetic_demo/model.json}",
-      "excludeFiles": "{node_modules/**,models/**}"
+      "includeFiles": "{*.py,VERSION,49C_FINAL_RESEARCH_EVIDENCE.json,results/*.json}",
+      "excludeFiles": "{node_modules/**,models/**,synthetic_simulation.py}"
     },
     "api/ocr.js": {
       "maxDuration": 60,
@@ -16,7 +16,7 @@
   },
   "rewrites": [
     {
-      "source": "/api/:route(analyze|research|simulation|config|repeated-evidence)",
+      "source": "/api/:route(analyze|research|config|repeated-evidence)",
       "destination": "/api?route=:route"
     },
     {
