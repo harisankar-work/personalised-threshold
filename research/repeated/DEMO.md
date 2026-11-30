@@ -3,7 +3,8 @@
 The four CSVs in `demo/` contain **50 invented people and 250 invented ratings**.
 They are generated from a fixed seed, use synthetic identifiers, and contain no
 copied participant records or fitted empirical response coefficients. The
-manifest labels their purpose and records hashes. They demonstrate the same
+manifest labels their purpose and records hashes of canonical LF CSV bytes;
+the loader accepts Windows CRLF checkouts without changing the records. They demonstrate the same
 input grains and core variable types as `SCHEMA.md` with a smaller sample.
 
 From a clean clone, install the pinned research requirements into a new venv:

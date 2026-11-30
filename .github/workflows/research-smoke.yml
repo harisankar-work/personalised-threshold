@@ -1,7 +1,7 @@
 name: Public research smoke reproduction
 on:
   push:
-    branches: [codex/reproducibility-demo]
+    branches: [main, codex/reproducibility-demo]
   pull_request:
     paths:
       - 'research/repeated/**'

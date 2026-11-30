@@ -57,7 +57,10 @@ def generate(directory):
 def load_demo(directory):
     manifest=json.loads((directory/'SYNTHETIC_MANIFEST.json').read_text())
     assert manifest['synthetic'] is True
-    for name,h in manifest['sha256'].items():assert hashlib.sha256((directory/name).read_bytes()).hexdigest()==h
+    # Git may check text CSVs out as CRLF on Windows; verify their canonical LF bytes.
+    for name,h in manifest['sha256'].items():
+        content=(directory/name).read_bytes().replace(b'\r\n',b'\n')
+        assert hashlib.sha256(content).hexdigest()==h
     people=pd.read_csv(directory/'respondents.csv');sessions=pd.read_csv(directory/'sessions.csv')
     ads=pd.read_csv(directory/'advertisements.csv');r=pd.read_csv(directory/'ad_responses (1).csv')
     assert people.respondent_id.str.startswith('SYNTHETIC_').all()
