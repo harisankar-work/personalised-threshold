@@ -127,11 +127,26 @@ The public package contains aggregate statistics, model coefficients, evaluation
 | [Figures](research/figures/) | Publication-ready charts |
 | [Historical validation](PHASE5_MODEL_VALIDATION_REPORT.md) | Earlier source-specific experiments, not current model metrics |
 
-## 7. Project team
+## 7. Project team and contributions
 
-- **Risaal K P** — planner result feedback, mobile campaign options, branding and score guide. [PR #5](https://github.com/harisankar-work/personalised-threshold/pull/5) · [PR #7](https://github.com/harisankar-work/personalised-threshold/pull/7)
-- **Upamanyu M** — hosted OCR, transcript correction, permission checks and regression tests. [PR #1](https://github.com/harisankar-work/personalised-threshold/pull/1)
-- **Harisankar S** — repository owner.
+**Harisankar S — Core development, research modelling and release integration**
+
+- Established the research codebase and marketer-facing application, including the creative-screening pipeline, campaign decision support and Vercel deployment architecture.
+- Integrated the survey-derived L0–L4 comparison, fitted Ridge relevance model, population-risk bounds and evidence-aware recommendation workflow. [Hybrid model integration](https://github.com/harisankar-work/personalised-threshold/commit/8a2b8e632e425e024fa5ac37e296ee557c59561b)
+- Developed and consolidated the statistical analysis, grouped model evaluation, research figures and reproducibility package. [PR #11](https://github.com/harisankar-work/personalised-threshold/pull/11)
+- Maintained the repository, coordinated release integration and delivered the final research dashboard, responsive interface repairs and public application updates. [PR #12](https://github.com/harisankar-work/personalised-threshold/pull/12) · [PR #13](https://github.com/harisankar-work/personalised-threshold/pull/13) · [PR #14](https://github.com/harisankar-work/personalised-threshold/pull/14)
+
+**Risaal K P — User experience, branding and research communication**
+
+- Improved planner result clarity, mobile campaign-option cards, Kiwadoi branding and score guidance. [PR #5](https://github.com/harisankar-work/personalised-threshold/pull/5) · [PR #7](https://github.com/harisankar-work/personalised-threshold/pull/7)
+- Enhanced onboarding, example-ad workflows, research takeaways, source-snapshot documentation and hosted-processing disclosures. [PR #3](https://github.com/harisankar-work/personalised-threshold/pull/3) · [PR #8](https://github.com/harisankar-work/personalised-threshold/pull/8) · [PR #9](https://github.com/harisankar-work/personalised-threshold/pull/9)
+
+**Upamanyu M — OCR reliability, permission safeguards and regression testing**
+
+- Improved hosted image review, editable OCR transcripts, error recovery and campaign permission consistency. [PR #1](https://github.com/harisankar-work/personalised-threshold/pull/1) · [PR #2](https://github.com/harisankar-work/personalised-threshold/pull/2)
+- Enforced hosted upload limits and prevented stale recommendations after input or permission changes, with regression coverage. [PR #4](https://github.com/harisankar-work/personalised-threshold/pull/4) · [PR #6](https://github.com/harisankar-work/personalised-threshold/pull/6)
+
+These contribution summaries describe the work documented in repository commits and pull requests. Kiwadoi remains a collaborative academic project; the order here does not specify manuscript authorship order.
 
 ## Licence and data use
 
