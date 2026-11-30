@@ -23,7 +23,9 @@
     label.textContent = text;
     label.htmlFor = id;
     input.id = id;
-    el(group).append(label, input);
+    const wrapper = element('div', 'simulation-field');
+    wrapper.append(label, input);
+    el(group).append(wrapper);
     return input;
   }
 
@@ -41,64 +43,128 @@
   const score = n => n.toFixed(2);
   const span = (values, format) => values.map(format).join('–');
 
-  function cell(row, title, detail) {
-    const td = document.createElement('td');
-    td.textContent = title;
-    if (detail) {
-      const note = document.createElement('small');
-      note.className = 'field-hint';
-      note.textContent = detail;
-      td.append(document.createElement('br'), note);
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function reasonList(reasons) {
+    const list = element('ul');
+    for (const reason of reasons) list.append(element('li', '', reason));
+    return list;
+  }
+
+  function updateStatus(title, explanation = '', shared = []) {
+    el('repeated-status').textContent = title;
+    const detail = el('repeated-status-detail');
+    detail.textContent = explanation;
+    detail.hidden = !explanation;
+    const checks = el('repeated-shared-checks');
+    checks.hidden = !shared.length;
+    checks.open = false;
+    el('repeated-shared-reasons').replaceChildren(...reasonList(shared).children);
+  }
+
+  function rating(label, value, detail) {
+    const block = element('div', 'simulation-rating');
+    const bar = element('meter');
+    bar.min = 1;
+    bar.max = 7;
+    bar.value = value;
+    bar.setAttribute('aria-label', label);
+    block.append(element('span', 'simulation-rating-label', label),
+      element('strong', 'simulation-rating-value', score(value)),
+      bar, element('small', 'simulation-rating-detail', detail));
+    return block;
+  }
+
+  function uncertainty(level) {
+    const details = element('details', 'simulation-uncertainty');
+    details.append(element('summary', '', 'Uncertainty and study counts'));
+    const list = element('ul');
+    for (const [key, label] of [['intrusion', 'Intrusion'], ['discomfort', 'Discomfort'], ['relevance', 'Relevance']]) {
+      const data = level[key];
+      list.append(element('li', '', label + ' survey mean ' + score(data.mean) +
+        ', 95% interval ' + span(data.interval, score) +
+        ', family means ' + span(data.family_means, score) + '.'));
+      const risk = level['high_' + key];
+      if (risk) list.append(element('li', '', 'High ' + label.toLowerCase() + ' ' +
+        risk.count + '/' + level.n + ', 95% interval ' + span(risk.interval, percent) + '.'));
     }
-    row.append(td);
-    return td;
+    list.append(element('li', '', level.n + ' evaluations across ' + level.families + ' creative families.'));
+    details.append(list);
+    return details;
+  }
+
+  function levelCard(level, shared, selected) {
+    const row = element('li', 'simulation-level');
+    const header = element('div', 'simulation-level-heading');
+    const identity = element('div');
+    identity.append(element('h3', '', level.level + ' · ' + level.name),
+      element('p', 'field-hint', level.sources.join(', ') || 'No personal data required'));
+    header.append(identity);
+    if (selected || level.eligible) {
+      header.append(element('span', 'simulation-match', selected ? 'Suggested option' : 'Meets your limits'));
+    }
+    const scores = element('div', 'simulation-scores');
+    scores.append(
+      rating('Intrusion', level.intrusion.mean, 'High ratings ' + percent(level.high_intrusion.share)),
+      rating('Discomfort', level.discomfort.mean, 'High ratings ' + percent(level.high_discomfort.share)),
+      rating('Relevance', level.exploratory_relevance ?? level.relevance.mean,
+        level.exploratory_relevance === null ? 'Survey mean' : 'Exploratory Ridge estimate'),
+    );
+    row.append(header, scores);
+
+    const reasons = level.reasons.filter(reason => !shared.includes(reason));
+    if (reasons.length) {
+      row.append(element('p', 'simulation-level-reason', reasons[0]));
+      if (reasons.length > 1) {
+        const extra = element('details', 'simulation-extra-checks');
+        extra.append(element('summary', '', 'Additional checks (' + (reasons.length - 1) + ')'),
+          reasonList(reasons.slice(1)));
+        row.append(extra);
+      }
+    }
+    if (level.cost !== null) {
+      row.append(element('p', 'field-hint', 'Incremental cost ' + level.cost.toLocaleString()));
+    }
+    row.append(uncertainty(level));
+    return row;
   }
 
   function render(result) {
-    el('repeated-status').textContent = result.exploratory_option
-      ? 'Exploratory campaign option: ' + result.exploratory_option + '. Review the evidence and constraints before acting.'
-      : 'No exploratory campaign option. Open the requirements for each condition.';
-    el('repeated-rows').replaceChildren(...result.levels.map(level => {
-      const row = document.createElement('tr');
-      cell(row, level.level + ' · ' + level.name,
-        (level.sources.join(', ') || 'No personal data required') + ' · n=' + level.n + ' · ' + level.families + ' families');
-      for (const key of ['intrusion', 'discomfort']) {
-        const rating = level[key];
-        const risk = level['high_' + key];
-        cell(row, score(rating.mean) + '/7 · ' + risk.count + '/' + level.n + ' high (' + percent(risk.share) + ')',
-          '95% intervals: ' + span(rating.interval, score) + ' and ' + span(risk.interval, percent) +
-          '. Family mean range: ' + span(rating.family_means, score) + '.');
-      }
-      const relevanceText = level.exploratory_relevance === null
-        ? score(level.relevance.mean) + '/7 · Population fallback'
-        : score(level.exploratory_relevance) + '/7 · Exploratory relevance prediction';
-      cell(row, relevanceText, 'Survey estimate ' + score(level.relevance.mean) + '/7 · 95% interval ' +
-        span(level.relevance.interval, score));
-      const status = cell(row, level.eligible ? 'Meets declared limits' : 'Review required',
-        (level.permission_eligible ? 'Data and permission confirmed or unnecessary' : 'Data or permission unresolved') +
-        ' · ' + (level.budget_feasible ? 'Within budget' : 'Budget check unresolved or exceeded') +
-        (level.cost === null ? '' : ' · cost ' + level.cost));
-      if (level.reasons.length) {
-        const details = document.createElement('details');
-        const summary = document.createElement('summary');
-        const list = document.createElement('ul');
-        summary.textContent = 'Requirements';
-        for (const reason of level.reasons) {
-          const item = document.createElement('li');
-          item.textContent = reason;
-          list.append(item);
-        }
-        details.append(summary, list);
-        status.append(details);
-      }
-      return row;
-    }));
+    const shared = result.levels[0].reasons.filter(reason =>
+      result.levels.every(level => level.reasons.includes(reason)),
+    );
+    const hasMissingSetup = shared.some(reason =>
+      reason.startsWith('Set ') || reason.startsWith('Enter ') || reason.startsWith('Confirm '),
+    );
+    if (result.exploratory_option) {
+      updateStatus('Exploratory campaign option: ' + result.exploratory_option,
+        'This is the least complex level that meets your declared constraints.');
+    } else if (hasMissingSetup) {
+      const setup = [
+        [shared.some(reason => reason.startsWith('Confirm ')), 'confirm the study scope'],
+        [shared.some(reason => reason.startsWith('Set ')), 'set campaign limits'],
+        [shared.some(reason => reason.startsWith('Enter ')), 'enter costs and budget'],
+      ].filter(([needed]) => needed).map(([, action]) => action);
+      const summary = setup.join(', ');
+      updateStatus('Complete the campaign setup', summary[0].toUpperCase() + summary.slice(1) + '.', shared);
+    } else {
+      updateStatus('No level meets your campaign limits', shared[0] || 'See the specific checks on each level.',
+        shared.slice(1));
+    }
+    el('repeated-rows').replaceChildren(...result.levels.map(level =>
+      levelCard(level, shared, level.level === result.exploratory_option),
+    ));
   }
 
   let generation = 0;
   async function compare(payload) {
     const version = ++generation;
-    el('repeated-status').textContent = 'Comparing study conditions…';
+    updateStatus('Comparing study conditions…');
     try {
       const response = await fetch(endpoint, {
         method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload),
@@ -109,7 +175,7 @@
     } catch (error) {
       if (version === generation) {
         el('repeated-rows').replaceChildren();
-        el('repeated-status').textContent = error.message;
+        updateStatus(error.message);
       }
     }
   }
@@ -137,6 +203,8 @@
     function show(synthetic) {
       el('repeated-comparison').hidden = synthetic;
       el('synthetic-comparison').hidden = !synthetic;
+      el('show-repeated').classList.toggle('active', !synthetic);
+      el('show-synthetic').classList.toggle('active', synthetic);
       el('show-repeated').setAttribute('aria-pressed', String(!synthetic));
       el('show-synthetic').setAttribute('aria-pressed', String(synthetic));
     }
@@ -148,7 +216,7 @@
     form.addEventListener('input', () => {
       generation++;
       el('repeated-rows').replaceChildren();
-      el('repeated-status').textContent = 'Inputs changed. Run Compare L0–L4 again.';
+      updateStatus('Inputs changed', 'Select Compare L0–L4 to refresh the results.');
     });
     form.addEventListener('submit', event => {
       event.preventDefault();

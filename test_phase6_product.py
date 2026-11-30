@@ -79,6 +79,15 @@ class HttpSmokeTests(unittest.TestCase):
         self.assertEqual(page_status, 200)
         self.assertIn(b"research.js", page)
 
+    def test_simulation_markup_preserves_study_default_and_navigation(self):
+        status, page = self.request("GET", "/simulation")
+        self.assertEqual(status, 200)
+        self.assertNotIn(b"$1", page)
+        self.assertIn(b'aria-current="page"', page)
+        self.assertIn(b'id="show-repeated" class="mode-tab active"', page)
+        self.assertIn(b'id="synthetic-comparison" hidden', page)
+        self.assertIn(b'id="repeated-rows"', page)
+
     def test_text_response_schema_and_bad_requests(self):
         headers = {"Content-Type": "application/json"}
         status, body = self.request("POST", "/api/analyze", json.dumps({"text": "Discover our new collection."}), headers)

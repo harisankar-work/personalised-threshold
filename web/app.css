@@ -370,3 +370,57 @@ footer { border-top: 1px solid var(--line); padding: 23px 0 34px; color: var(--s
   .research-page .study-counts > div { padding: 14px; }
   .research-page #threshold .study-card th:first-child { position: sticky; left: 0; background: var(--surface); padding-right: 10px; }
 }
+/* Consumers & Segments */
+.simulation-page .simulation-intro { padding-bottom: 22px; }
+.simulation-modes { width: min(100%, 410px); margin-bottom: 22px; }
+.simulation-page .simulation-workspace { grid-template-columns: minmax(275px, .76fr) minmax(0, 1.4fr); align-items: start; }
+.simulation-input { padding: 26px 28px; }
+.simulation-input .panel-heading, .simulation-results .panel-heading { margin-bottom: 16px; }
+.simulation-scope { display: flex; align-items: start; gap: 11px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); font-size: 13px; cursor: pointer; }
+.simulation-scope input { margin: 3px 0 0; flex: none; accent-color: var(--accent); }
+.simulation-fields { padding-top: 14px; margin-top: 15px; }
+.simulation-fields > summary .optional { margin-left: 5px; font-size: 11px; }
+.simulation-field-grid { display: grid; gap: 13px; margin-top: 13px; }
+.simulation-field-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+.simulation-field { min-width: 0; }
+.simulation-field .field-label { font-size: 12px; }
+.simulation-compare { margin-top: 20px; }
+.simulation-results .panel-heading > a { align-self: start; flex-shrink: 0; }
+.simulation-summary { margin: 0 0 14px; }
+.simulation-summary #repeated-status { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); }
+.simulation-summary #repeated-status-detail { font-size: 12px; }
+.simulation-summary details { margin-top: 8px; }
+.simulation-levels { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.simulation-level { min-width: 0; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-soft); padding: 13px 16px; }
+.simulation-level-heading { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; }
+.simulation-level-heading h3 { margin: 0; font-size: 15px; letter-spacing: -.024em; }
+.simulation-level-heading .field-hint { margin-top: 2px; }
+.simulation-match { border-radius: 20px; padding: 3px 9px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; }
+.simulation-scores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 11px 0; }
+.simulation-rating { min-width: 0; }
+.simulation-rating-label, .simulation-rating-detail { display: block; color: var(--muted); font-size: 11px; line-height: 1.3; }
+.simulation-rating-label { font-weight: 650; }
+.simulation-rating-value { display: block; font-size: 19px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.simulation-rating meter { display: block; width: 100%; height: 9px; margin: 4px 0 5px; }
+.simulation-rating meter::-webkit-meter-bar { background: var(--line); border: 0; border-radius: 10px; }
+.simulation-rating meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 10px; }
+.simulation-rating meter::-moz-meter-bar { background: var(--accent); }
+.simulation-level-reason { color: var(--ink); font-size: 12px; margin: 0 0 4px; }
+.simulation-level details, .simulation-summary details { color: var(--muted); font-size: 12px; }
+.simulation-level details summary, .simulation-summary details summary { cursor: pointer; font-weight: 650; }
+.simulation-level details ul, .simulation-summary details ul { margin: 6px 0 0; padding-left: 19px; }
+.simulation-uncertainty { margin-top: 8px; }
+.simulation-method { padding-top: 14px; margin-top: 16px; }
+.simulation-method .text-button { display: inline-block; margin-top: 7px; }
+@media (max-width: 850px) {
+  .simulation-page .simulation-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .simulation-header { gap: 12px; }
+  .simulation-header .header-nav { gap: 12px; }
+  .simulation-input { padding: 20px; }
+  .simulation-results .panel-heading { flex-wrap: wrap; gap: 5px; }
+  .simulation-level { padding: 12px; }
+  .simulation-scores { gap: 8px; }
+  .simulation-field-pairs { grid-template-columns: minmax(0, 1fr); }
+}

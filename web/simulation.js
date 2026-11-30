@@ -56,13 +56,13 @@ function renderComparison(result) {
     const relevance = document.createElement('td');
     relevance.textContent = level.relevance.toFixed(2);
     const status = document.createElement('td');
-    status.textContent = level.eligible ? 'Eligible · cost ' + level.cost : 'Review required';
-    if (!level.eligible) {
+    status.textContent = level.eligible ? 'Eligible · cost ' + level.cost : level.reasons[0];
+    if (!level.eligible && level.reasons.length > 1) {
       const details = document.createElement('details');
       const summary = document.createElement('summary');
-      summary.textContent = 'Requirements';
+      summary.textContent = 'Additional checks';
       const explanation = document.createElement('p');
-      explanation.textContent = level.source + ' — ' + level.reasons.join('; ');
+      explanation.textContent = level.reasons.slice(1).join(' ');
       details.append(summary, explanation);
       status.append(details);
     }
