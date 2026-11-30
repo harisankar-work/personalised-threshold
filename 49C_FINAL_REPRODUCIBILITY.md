@@ -2,7 +2,7 @@
 
 ## Version and scope
 
-The app and its served model are frozen at commit `8a2b8e632e425e024fa5ac37e296ee557c59561b`, originally deployed as `dpl_7fD4csY54p5k8g5hVP5WggxxTqjx`. Production rollback remains `dpl_E4MUChiG5rmoa2fEtcovVMSWcT4R`. The final evidence release is a later commit containing documentation, research scripts, figures, aggregate outputs and Git ignore rules. It does not change the runtime. Identify the exact checkout with `git rev-parse HEAD` and check its runtime diff against the frozen app commit. On Vercel, check the production deployment's source SHA against GitHub main.
+The model and decision-rule checkpoint is `8a2b8e632e425e024fa5ac37e296ee557c59561b`. The public research evidence package was merged at `b7a61be0372af9db191d1b5ca01985f8619732f7`. The subsequent layout and public-interface repairs culminated in application checkpoint [`87363b2`](https://github.com/harisankar-work/personalised-threshold/commit/87363b2cf1dc4a8cf90c582f54487a48095efe58), verified on 30 November 2026 as the source of production deployment `dpl_9swyAAyyaceGCD5xz1L46fEp6Wbx`. These later repairs changed runtime presentation and retired the former demonstration route; they did not change the published study artifact or decision rules. [PR #14](https://github.com/harisankar-work/personalised-threshold/pull/14) reports 250 matching representative decision responses, 93 passing regression tests and 87 passing subtests. The deployment ID is a dated checkpoint, not a claim that later documentation commits cannot trigger a rebuild. Identify the exact checkout with `git rev-parse HEAD`; compare its runtime paths against `87363b2` and check the current Vercel production source SHA against GitHub main.
 
 See the [README](README.md) for signed-out app installation and smoke testing. These are software checks using public aggregate assets and fictional test inputs. Running the research scripts below against an authorized copy checks numerical reproduction. Neither is an independent validation of participant collection.
 
@@ -64,7 +64,7 @@ Historical tables below are source-specific. Their saved aggregates are publicly
 
 Earlier case-level research data and development records are not part of this package. See [Phase 5](PHASE5_MODEL_VALIDATION_REPORT.md) for its named replay entry points and documented limitations.
 
-## Clean-checkout verification
+## Historical clean-checkout verification (research package)
 
 The scientific package was checked from a fresh checkout at `c58c85095609cd9ca8ebc308e3f5e23acc4509ef`. A later documentation-only commit records this verification. Its code, data-derived outputs and figures are identical to that checkout.
 
@@ -77,4 +77,4 @@ The scientific package was checked from a fresh checkout at `c58c85095609cd9ca8e
 | Clean checkout research rerun | The same commands succeeded using the existing Anaconda Python 3.14.6 installation with the pinned research versions in a fresh checkout. The aggregate reference matched within the documented tolerance and all 12 figure files regenerated. |
 | Source preservation and publication | The analysis rechecked source inputs by hash before and after reading. The staged path set includes only documentation, permitted aggregate results, scripts, dependency pins and aggregate figures. |
 
-This was a reproduction by the project assistant on the existing Windows host. The original historical experiments were not all rerun as part of this verification.
+This was a reproduction by the project assistant on the existing Windows host, before the subsequent public-interface repairs. The test counts and workflow descriptions in this table refer to that historical research-package checkout, not the current public interface. The original historical experiments were not all rerun as part of this verification.
