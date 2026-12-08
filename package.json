@@ -2,6 +2,7 @@
   "private": true,
   "description": "Local OCR dependency for the 49C creative screen",
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "tesseract.js": "7.0.0"
   }
 }
